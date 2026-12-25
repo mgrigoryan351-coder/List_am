@@ -1,0 +1,14 @@
+.hp .topbar{position:sticky;top:0;z-index:6}
+.hp .head{top:50px}
+.crumbs{display:flex;gap:14px;color:var(--mut);padding:22px 0 0}
+.hcols{display:grid;grid-template-columns:repeat(3,360px);gap:46px;padding:46px 40px 20px}
+.hgroup{margin-bottom:34px}
+.hgroup h3{font-size:21px;margin:0 0 16px}
+.hgroup a{display:block;margin-bottom:15px;line-height:1.7}
+.hgroup a:hover{color:var(--blue)}
+.chat{position:fixed;right:48px;bottom:40px;width:70px;height:70px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 20px #0002;font-size:28px;cursor:pointer}
+.chat sup{position:absolute;top:0;right:0;background:var(--blue);color:#fff;border-radius:12px;font-size:13px;padding:2px 8px}
+
+@media(max-width:1200px){.hcols{grid-template-columns:repeat(3,1fr);gap:24px;padding-left:0;padding-right:0}}
+@media(max-width:700px){.hcols{grid-template-columns:1fr}}
+@media(max-width:640px){.hp .head{top:0}}

@@ -1,0 +1,52 @@
+/* imID identification modal */
+.idov{position:fixed;inset:0;background:#0007;backdrop-filter:blur(3px);z-index:50;display:grid;place-items:center;padding:20px;animation:idfade .18s ease-out}
+@keyframes idfade{from{opacity:0}to{opacity:1}}
+.idmodal{position:relative;display:grid;grid-template-columns:567px 1fr;gap:20px;width:min(1175px,100%);max-height:calc(100vh - 40px);background:#fff;border-radius:22px;padding:20px;overflow:auto;box-shadow:0 20px 80px #0005}
+.idclose{position:absolute;top:18px;right:22px;border:0;background:none;cursor:pointer;padding:4px;z-index:2}
+
+.idleft{background:linear-gradient(155deg,#021c1c 0%,#0b3b30 45%,#68c978 130%);color:#fff;border-radius:16px;padding:56px 50px 28px;display:flex;flex-direction:column}
+.idleft h2{margin:0 0 20px;font-size:26px;font-weight:800}
+.idleft p{margin:0 0 30px;font-size:19px;line-height:1.35;font-weight:600}
+.idleft ul{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+.idleft li{display:flex;align-items:center;gap:14px;background:#ffffff14;border-radius:12px;height:67px;padding:0 20px;font-weight:700;font-size:17px}
+.perkic{width:26px;height:26px;border-radius:7px;background:#8fe3a0;display:grid;place-items:center;flex:none}
+.idleft hr{border:0;border-top:1px solid #ffffff30;margin:30px 0 24px;width:100%}
+.idleft h4{margin:0 0 10px;font-size:19px;line-height:1.35}
+.idabout{font-size:15px;font-weight:700;width:fit-content}
+.idabout:hover{text-decoration:underline}
+
+.idright{display:flex;flex-direction:column;justify-content:center;padding:30px 60px}
+.idlogos{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:70px}
+.vbar{width:2px;height:48px;background:#222}
+.logo.small{font-size:42px}.logo.small .mark{width:46px;height:46px}
+
+.imid-logo{display:inline-flex;align-items:center;font-size:56px;font-weight:600;color:#0b3b30;letter-spacing:-.04em;line-height:1}
+.imid-logo b{color:#8fe3a0;font-weight:800;margin-left:3px}
+.imid-logo i{width:38px;height:38px;background:#8fe3a0;border-radius:8px;display:grid;place-items:center;margin-left:2px;font-style:normal}
+.idbtn .imid-logo{font-size:20px;color:#fff;margin:0 4px}
+.idbtn .imid-logo i{width:18px;height:18px;border-radius:4px}
+.idbtn .imid-logo i svg{width:13px;height:13px}
+
+.idfield{display:flex;align-items:center;gap:8px;background:#f3f3f3;border:2px solid transparent;border-radius:12px;height:68px;padding:0 16px;font-size:20px;transition:.15s}
+.idfield:focus-within{border-color:#0b3b30;background:#fff}
+.idfield.bad{border-color:#e5304d}
+.idfield input{flex:1;border:0;background:none;outline:none;font:inherit;min-width:0}
+.idfield input::placeholder{color:#999}
+.iderr{color:#e5304d;font-size:14px;margin:8px 4px 0}
+.idbtn{display:flex;align-items:center;justify-content:center;width:100%;height:65px;margin-top:25px;border:0;border-radius:10px;background:#062f2d;color:#fff;font:700 19px inherit;cursor:pointer;transition:.15s}
+.idbtn:hover{background:#0b4a42}
+.idbtn:disabled{opacity:.7;cursor:wait}
+.idterms{font-size:13px;line-height:1.35;color:#222;margin:14px 0 0}
+
+.idsent{text-align:center}
+.idsent .ok{width:72px;height:72px;border-radius:50%;background:#2fb457;display:grid;place-items:center;margin:0 auto 20px}
+.idsent h3{margin:0 0 10px;font-size:26px}
+.idsent p{color:#444;font-size:18px;line-height:1.5;margin:0}
+
+@media(max-width:900px){
+  .idmodal{grid-template-columns:1fr}
+  .idleft{padding:36px 24px 22px}
+  .idright{padding:30px 10px}
+  .idlogos{margin-bottom:36px}
+  .imid-logo{font-size:44px}
+}
