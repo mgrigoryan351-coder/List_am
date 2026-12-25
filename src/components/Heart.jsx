@@ -4,7 +4,7 @@ function Heart({ item, favorites, toggleFavorite }) {
   return (
     <button
       type="button"
-      className="heart fav-heart"
+      className={isFavorite ? 'heart fav-heart selected' : 'heart fav-heart'}
       aria-label={isFavorite ? 'Հեռացնել ընտրյալներից' : 'Ավելացնել ընտրյալներում'}
       onClick={() => toggleFavorite(item)}
     >
