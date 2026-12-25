@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { menuItems, subMenus } from './menuData.js'
+import { menuItems, subMenus } from '../data/menuData.js'
 import HelpGroup from './HelpGroup.jsx'
 import Icon from './Icon.jsx'
-import './menu.css'
+import '../css/menu.css'
 
 export default function CategoryMenu() {
   const [active, setActive] = useState('Գեղեցկություն և առողջություն')

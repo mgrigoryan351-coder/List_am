@@ -1,9 +1,9 @@
-import Header from './Header.jsx'
-import Footer from './Footer.jsx'
-import HelpGroup from './HelpGroup.jsx'
-import { helpColumns } from './helpData.js'
-import Icon from './Icon.jsx'
-import './help.css'
+import Header from '../components/Header.jsx'
+import Footer from '../components/Footer.jsx'
+import HelpGroup from '../components/HelpGroup.jsx'
+import { helpColumns } from '../data/helpData.js'
+import Icon from '../components/Icon.jsx'
+import '../css/help.css'
 
 export default function HelpPage() {
   return (

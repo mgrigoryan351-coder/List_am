@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import './delivery.css'
+import '../css/delivery.css'
 
 const steps = [
   ['Գտեք ապրանքը', 'Եթե հայտարարության մեջ տեսնում եք «Գնել հիմա» կամ «Ավելացնել զամբյուղ» կոճակը, ապրանքը կարող եք պատվիրել առաքմամբ:'],

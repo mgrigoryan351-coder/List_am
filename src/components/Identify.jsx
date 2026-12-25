@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
-import './identify.css'
+import { useEffect, useState } from 'react'
+import '../css/identify.css'
 
-// the three benefits on the left side of the modal
+// dzax koghmi 3 keteri tvyalnery
 const perks = [
   ['users', 'Վստահության մակարդակի աճ'],
   ['rocket', 'Հուսալիության և հեղինակության ցուցանիշ'],
@@ -25,37 +25,38 @@ function ImId() {
 export default function Identify({ onClose }) {
   const [phone, setPhone] = useState('')
   const [error, setError] = useState('')
-  const [status, setStatus] = useState('idle') // idle | loading | sent
-  const inputRef = useRef(null)
+  const [status, setStatus] = useState('idle') // idle, loading, sent
 
-  // focus the input, close on Escape, lock page scroll while open
+  // Escape-ov pakum enq patuhany
   useEffect(() => {
-    inputRef.current?.focus()
-    const onKey = (e) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
+    function handleKey(e) {
+      if (e.key === 'Escape') {
+        onClose()
+      }
     }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
   }, [onClose])
 
-  const handleChange = (e) => {
-    // only digits, max 8 (Armenian numbers are +374 and 8 digits)
-    setPhone(e.target.value.replace(/\D/g, '').slice(0, 8))
+  function handleChange(e) {
+    // miayn tver, max 8 hat
+    const digits = e.target.value.replace(/[^0-9]/g, '')
+    setPhone(digits.slice(0, 8))
     setError('')
   }
 
-  const submit = (e) => {
+  function handleSubmit(e) {
     e.preventDefault()
-    if (phone.length === 0) return setError('Լրացրեք հեռախոսահամարը')
-    if (phone.length < 8) return setError('Հեռախոսահամարը պետք է լինի 8 նիշ')
-    setStatus('loading')
-    // fake request, there is no backend in this clone
-    setTimeout(() => setStatus('sent'), 1200)
+    if (phone === '') {
+      setError('Լրացրեք հեռախոսահամարը')
+    } else if (phone.length < 8) {
+      setError('Հեռախոսահամարը պետք է լինի 8 նիշ')
+    } else {
+      setStatus('loading')
+      // backend chka, dra hamar setTimeout
+      setTimeout(() => setStatus('sent'), 1200)
+    }
   }
-
-  const formatted = phone.replace(/(\d{2})(\d{2})(\d{0,2})(\d{0,2})/, (_, a, b, c, d) => [a, b, c, d].filter(Boolean).join(' '))
 
   return (
     <div className="idov" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -91,14 +92,14 @@ export default function Identify({ onClose }) {
             <div className="idsent">
               <div className="ok"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg></div>
               <h3>Հայտն ուղարկվեց</h3>
-              <p>Բացեք imID հավելվածը +374 {formatted} համարով և հաստատեք նույնականացումը:</p>
+              <p>Բացեք imID հավելվածը +374 {phone} համարով և հաստատեք նույնականացումը:</p>
               <button className="idbtn" onClick={onClose}>Փակել</button>
             </div>
           ) : (
-            <form onSubmit={submit} noValidate>
+            <form onSubmit={handleSubmit} noValidate>
               <label className={'idfield' + (error ? ' bad' : '')}>
                 <span className="cc">+374</span>
-                <input ref={inputRef} type="tel" inputMode="numeric" value={formatted} onChange={handleChange} placeholder="Հեռախոս *" />
+                <input autoFocus type="tel" inputMode="numeric" value={phone} onChange={handleChange} placeholder="Հեռախոս *" />
               </label>
               {error && <div className="iderr">{error}</div>}
               <button className="idbtn" type="submit" disabled={status === 'loading'}>
